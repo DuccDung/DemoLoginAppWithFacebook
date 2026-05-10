@@ -15,7 +15,8 @@
           "clientToken": "9d295493a73c60cff022ad87d719e323",
           "displayName": "depressy-mate-01"
         }
-      ]
+      ],
+      "@react-native-google-signin/google-signin"
     ],
     "splash": {
       "image": "./assets/splash-icon.png",
@@ -41,8 +42,11 @@
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#ffffff"
       },
+      "googleServicesFile": "./google-services.json",
       "edgeToEdgeEnabled": true,
-      "permissions": ["android.permission.INTERNET"]
+      "permissions": [
+        "android.permission.INTERNET"
+      ]
     },
     "web": {
       "favicon": "./assets/favicon.png"

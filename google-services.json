@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "209067163802",
+    "project_id": "depressy-mate",
+    "storage_bucket": "depressy-mate.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:209067163802:android:e6fd79d725d70e2db91f23",
+        "android_client_info": {
+          "package_name": "com.duccdung.auth"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "209067163802-sjkdipqhottv6fd71okp5m4jvopmj9ck.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.duccdung.auth",
+            "certificate_hash": "5e8f16062ea3cd2c4a0d547876baa6f38cabf625"
+          }
+        },
+        {
+          "client_id": "209067163802-cqnb5h4ffstjhghaahrae8h004hngsgs.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBUSRw_rK8XJBraFdSaqv6SQShGUYXn1xM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "209067163802-cqnb5h4ffstjhghaahrae8h004hngsgs.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

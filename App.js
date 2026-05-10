@@ -11,14 +11,36 @@ import {
   Pressable,
 } from "react-native";
 import app from "./firebaseSetup";
+import googleServices from "./google-services.json";
 
 import {
   getAuth,
   FacebookAuthProvider,
+  GoogleAuthProvider,
   signInWithCredential,
 } from "firebase/auth";
 
 import { AccessToken, LoginManager } from "react-native-fbsdk-next";
+import { GoogleSignin } from "@react-native-google-signin/google-signin";
+
+const getGoogleWebClientId = () => {
+  const firebaseClient = googleServices.client?.[0];
+  const oauthClients = [
+    ...(firebaseClient?.oauth_client || []),
+    ...(firebaseClient?.services?.appinvite_service?.other_platform_oauth_client ||
+      []),
+  ];
+
+  return oauthClients.find((client) => client.client_type === 3)?.client_id;
+};
+
+const googleWebClientId = getGoogleWebClientId();
+
+if (googleWebClientId) {
+  GoogleSignin.configure({
+    webClientId: googleWebClientId,
+  });
+}
 
 export default function App() {
   const [successUser, setSuccessUser] = useState(null);
@@ -68,6 +90,56 @@ export default function App() {
     }
   };
 
+  const signInWithGoogle = async () => {
+    try {
+      if (!googleWebClientId) {
+        throw new Error(
+          "Missing Google web client ID. Download google-services.json again from Firebase after adding SHA-1.",
+        );
+      }
+
+      await GoogleSignin.hasPlayServices({
+        showPlayServicesUpdateDialog: true,
+      });
+
+      const response = await GoogleSignin.signIn();
+
+      if (response.type === "cancelled") {
+        console.log("User cancelled Google login");
+        return;
+      }
+
+      const { idToken, user } = response.data;
+
+      if (!idToken) {
+        throw new Error(
+          "Google did not return an idToken. Check SHA-1 and Web client ID in Firebase.",
+        );
+      }
+
+      const auth = getAuth(app);
+      const credential = GoogleAuthProvider.credential(idToken);
+      const userCredential = await signInWithCredential(auth, credential);
+
+      console.log("Firebase Google user:", userCredential.user);
+
+      setSuccessUser({
+        name:
+          userCredential.user.displayName ||
+          userCredential.user.email ||
+          user.name ||
+          "Google user",
+        photoURL: userCredential.user.photoURL || user.photo,
+      });
+    } catch (error) {
+      console.log("Google login error:", error);
+      Alert.alert(
+        "Google login failed",
+        error instanceof Error ? error.message : "Please try again",
+      );
+    }
+  };
+
   const closeSuccessPopup = () => {
     setSuccessUser(null);
   };
@@ -76,6 +148,9 @@ export default function App() {
     <View style={styles.container}>
       <View style={styles.buttonWrapper}>
         <Button title="Login with Facebook" onPress={signInWithFacebook} />
+      </View>
+      <View style={styles.buttonWrapper}>
+        <Button title="Login with Google" onPress={signInWithGoogle} />
       </View>
 
       <Modal
